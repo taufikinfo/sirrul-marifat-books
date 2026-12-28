@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sirrul Ma'rifat Books — Classical Islamic Spirituality &amp; Nusantara Turath</title>
+  <meta name="description" content="Independent publisher of Bilingual Arabic–English critical editions of classical Sunni spirituality (Tasawwuf) and Ash'ari theology ('Aqidah) from the Nusantara scholarly tradition." />
+  <style>
+    :root {
+      --emerald: #0E3A2F;
+      --emerald-mid: #144D3E;
+      --emerald-deep: #09261E;
+      --gold: #D4AF37;
+      --gold-soft: #E5C76B;
+      --ivory: #F5EFE4;
+      --parchment: #FAF6EE;
+      --ink: #1C2622;
+      --muted: #52635C;
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    header {
+      background: var(--emerald-deep);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ivory);
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+    }
+    .brand-title { font-size: 1.08rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); }
+    .brand-sub { font-size: 0.74rem; color: #C5D4CC; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      color: var(--ivory);
+      font-size: 0.88rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      opacity: 0.9;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top center, #165443 0%, var(--emerald) 55%, var(--emerald-deep) 100%);
+      color: var(--ivory);
+      padding: 68px 20px 76px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      line-height: 1.18;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #DCE6E0;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--emerald-deep); }
+    .btn-gold:hover { background: var(--gold-soft); }
+    .btn-outline { border: 1.5px solid var(--gold); color: var(--ivory); background: transparent; }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.14); }
+
+    /* Sections */
+    section { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-head .kicker { color: #8B6F19; }
+    .sec-head h2 { font-size: clamp(1.65rem, 3.4vw, 2.35rem); color: var(--emerald); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 1rem; }
+
+    /* 3-Stage Path */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(14, 58, 47, 0.14);
+      border-top: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(14, 58, 47, 0.05);
+    }
+    .stage-num {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #8B6F19;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .stage-card h3 { color: var(--emerald); font-size: 1.28rem; margin-bottom: 8px; }
+    .stage-card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Book Catalog Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+    .book-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(14, 58, 47, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(14, 58, 47, 0.06);
+    }
+    .book-cover-wrap {
+      background: var(--emerald);
+      padding: 28px 24px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 2px solid var(--gold);
+    }
+    .book-cover-wrap img {
+      height: 280px;
+      width: auto;
+      border-radius: 4px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .book-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .book-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 58, 47, 0.08);
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    .book-body h3 { font-size: 1.32rem; color: var(--emerald); margin-bottom: 4px; }
+    .book-author { font-style: italic; font-size: 0.88rem; color: #7C6214; margin-bottom: 12px; }
+    .book-desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .book-specs {
+      list-style: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      color: #3B4C45;
+      margin-bottom: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #EAE4D7;
+    }
+    .book-specs li { margin-bottom: 5px; }
+    .store-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .store-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 6px;
+      background: var(--emerald);
+      color: var(--ivory);
+      transition: background 0.2s;
+    }
+    .store-btn:hover { background: var(--emerald-mid); }
+    .store-btn.secondary {
+      background: #F1E9D8;
+      color: var(--emerald);
+      border: 1px solid rgba(14, 58, 47, 0.2);
+    }
+
+    /* International Editions Band */
+    .intl-band {
+      background: var(--emerald);
+      color: var(--ivory);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+    .intl-band .sec-head .kicker { color: var(--gold); }
+    .intl-band .sec-head h2 { color: var(--ivory); }
+    .intl-band .sec-head p { color: #CFE0D7; }
+    .intl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .intl-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .intl-card img {
+      height: 190px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .intl-card h4 { color: var(--gold); margin-bottom: 6px; font-size: 1.05rem; }
+    .intl-card p { font-size: 0.86rem; color: #D7E4DD; margin-bottom: 12px; }
+
+    /* Free Guide Banner */
+    .guide-box {
+      background: linear-gradient(135deg, #0E3A2F 0%, #175444 100%);
+      color: var(--ivory);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 38px 30px;
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .guide-box h3 { font-size: 1.7rem; color: var(--gold); margin-bottom: 10px; }
+    .guide-box p { color: #DCE6E0; max-width: 640px; margin: 0 auto 22px; font-size: 0.98rem; }
+
+    /* Footer */
+    footer {
+      background: var(--emerald-deep);
+      color: #C5D4CC;
+      padding: 40px 20px;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      border-top: 2px solid var(--gold);
+    }
+    footer a { color: var(--gold); }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 14px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="#">
+      <img src="images/avatar.png" alt="Sirrul Ma'rifat Books" />
+      <div>
+        <div class="brand-title">Sirrul Ma'rifat Books</div>
+        <div class="brand-sub">Classical Islamic Spirituality &amp; Nusantara Turath</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#reading-path">Reading Path</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#editions">World Editions</a>
+      <a href="#free-guide">Free Guide</a>
+      <a href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="max-width:100%;">
+  <div class="hero-inner">
+    <span class="kicker">Independent Publisher &middot; Depok, Indonesia</span>
+    <h1>Classical Sunni Spirituality &amp; Nusantara Manuscript Heritage</h1>
+    <p>Rigorous Bilingual Arabic&ndash;English critical editions preserving timeless works of orthodox Ash'ari theology (<em>'Aqidah</em>) and inward <em>Tawhid</em> (<em>Tasawwuf</em>)&mdash;fully vocalized, annotated, and illustrated with conceptual diagrams.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Explore Fathur-Rahman on Amazon</a>
+      <a class="btn btn-outline" href="#catalog">View Full Catalog</a>
+    </div>
+  </div>
+</section>
+
+<section id="reading-path">
+  <div class="sec-head">
+    <span class="kicker">The Sirrul Ma'rifat Curriculum</span>
+    <h2>Three Harmonious Stages of Study</h2>
+    <p>Following the classical scholarly lineage of the Nusantara <em>pesantren</em> tradition, each volume builds logically upon the last&mdash;uniting Sacred Law (<em>Shari'ah</em>), sound creed (<em>'Aqidah</em>), and spiritual realization (<em>Haqiqah</em>).</p>
+  </div>
+  <div class="path-grid">
+    <div class="stage-card">
+      <div class="stage-num">Stage I &middot; Foundation</div>
+      <h3>Sound Creed (<em>Tawhid 'Amm</em>)</h3>
+      <p>Anchor the intellect in the Fifty Articles of Sunni Ash'ari Faith (<em>'Aqa'id Khamsin</em>), the 20 Necessary Attributes of Allah, and classical rational proofs before entering deeper mystical works.</p>
+    </div>
+    <div class="stage-card">
+      <div class="stage-num">Stage II &middot; Daily Practice</div>
+      <h3>Ethics of the Heart &amp; <em>Dhikr</em></h3>
+      <p>Cultivate remembrance (<em>dhikr</em>), inner sincerity, humility, and harmony between outward Sunnah and inward devotion through <em>Pepeling</em> (55 Spiritual Counsels) and <em>Suluk &amp; Ma'rifat</em>.</p>
+    </div>
+    <div class="stage-card">
+      <div class="stage-num">Stage III &middot; Deep Realization</div>
+      <h3>Pure <em>Tawhid</em> &amp; Unmasking <em>Shirk Khafi</em></h3>
+      <p>Study the Damascus&ndash;Cairo&ndash;Aceh masterpiece <em>Fathur-Rahman</em> to uncover subtle self-reliance (<em>shirk khafi</em>) inside worship and witness God's Oneness while remaining firmly bound to <em>Shari'ah</em>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" style="padding-top:16px;">
+  <div class="sec-head">
+    <span class="kicker">Bilingual Arabic&ndash;English Collector's Series</span>
+    <h2>Featured Publications</h2>
+    <p>Available worldwide in Kindle eBook and 6&times;9 Paperback editions across Amazon US, UK, Europe, Singapore, India, and the Middle East.</p>
+  </div>
+
+  <div class="books-grid">
+    <!-- Book 1: Fathur-Rahman -->
+    <article class="book-card">
+      <div class="book-cover-wrap">
+        <img src="images/fathur-en.jpg" alt="Fathur-Rahman English Critical Edition Cover" />
+      </div>
+      <div class="book-body">
+        <span class="book-badge">Stage III &middot; Flagship Edition</span>
+        <h3>Fathur-Rahman</h3>
+        <div class="book-author">Imam Wali Ruslan al-Dimashqi &amp; Shaykh al-Islam Zakariyya al-Ansari (823&ndash;926 AH)</div>
+        <p class="book-desc">Passed down across generations within the Islamic Sultanates of Nusantara, this classical manual unveils manifest and hidden shirk (<em>Shirk Jali &amp; Khafi</em>), uniting Sacred Law and Spiritual Reality.</p>
+        <ul class="book-specs">
+          <li>&bull; 5,098 words fully vocalized Arabic (Banda Aceh MS 89/NKT/YPAH/1992)</li>
+          <li>&bull; 38 aphorisms, 12 chapters, 44 footnotes, 56-term glossary &amp; 6 diagrams</li>
+        </ul>
+        <div class="store-links">
+          <a class="store-btn" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon US</a>
+          <a class="store-btn secondary" href="https://www.amazon.co.uk/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="store-btn secondary" href="https://www.amazon.sg/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon SG</a>
+          <a class="store-btn secondary" href="https://www.amazon.ae/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon AE</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Book 2: Beyond Beliefs / Aqa'id Khamsin -->
+    <article class="book-card">
+      <div class="book-cover-wrap">
+        <img src="images/aqaid-en.jpg" alt="Aqa'id Khamsin English Edition Cover" />
+      </div>
+      <div class="book-body">
+        <span class="book-badge">Stage I &middot; Sunni Theology</span>
+        <h3>Aqa'id Khamsin / Beyond Beliefs</h3>
+        <div class="book-author">Ajengan Rahmat Alinudin &middot; Ed. &amp; Trans. Taufik Rahman</div>
+        <p class="book-desc">Master the Fifty Articles of Sunni Ash'ari Creed rooted in Imam al-Sanusi's <em>Umm al-Barahin</em>: rational proofs, seven historical creedal schools, and contemporary Q&amp;A.</p>
+        <ul class="book-specs">
+          <li>&bull; 20 Necessary Attributes, 20 Impossibilities &amp; Prophetic Attributes</li>
+          <li>&bull; Vocalized Arabic creedal texts, footnotes, diagrams &amp; glossary</li>
+        </ul>
+        <div class="store-links">
+          <a class="store-btn" href="https://www.amazon.com/dp/B0FP4G5S7H" target="_blank" rel="noopener">Kindle (Amazon)</a>
+          <a class="store-btn secondary" href="https://www.amazon.com/dp/B0H5QMMQPF" target="_blank" rel="noopener">Paperback</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Book 3: Pepeling -->
+    <article class="book-card">
+      <div class="book-cover-wrap">
+        <img src="images/pepeling-en.jpg" alt="Pepeling English Edition Cover" />
+      </div>
+      <div class="book-body">
+        <span class="book-badge">Stage II &middot; Daily Practice</span>
+        <h3>Pepeling: Spiritual Counsels</h3>
+        <div class="book-author">Ajengan Rahmat Alinudin &middot; Ed. &amp; Trans. Taufik Rahman</div>
+        <p class="book-desc">Fifty-five warm, practical reflections from the living Sundanese pesantren tradition of Tasikmalaya on <em>dhikr</em>, secrets of prayer, ethics of the <em>nafs</em>, and peace in divine decree.</p>
+        <ul class="book-specs">
+          <li>&bull; 5 thematic chapters, 55 counsels &amp; 4,428 vocalized Arabic words</li>
+          <li>&bull; 81 footnotes, 74-term Sufi glossary &amp; 30 classical references</li>
+        </ul>
+        <div class="store-links">
+          <a class="store-btn" href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener">Follow Release Updates</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Book 4: Suluk & Ma'rifat -->
+    <article class="book-card">
+      <div class="book-cover-wrap">
+        <img src="images/suluk-en.jpg" alt="Suluk and Ma'rifat English Edition Cover" />
+      </div>
+      <div class="book-body">
+        <span class="book-badge">Stage II &ndash; III &middot; Wayfaring</span>
+        <h3>Suluk &amp; Ma'rifat</h3>
+        <div class="book-author">Ajengan Rahmat Alinudin &middot; Ed. &amp; Trans. Taufik Rahman</div>
+        <p class="book-desc">Walk the classical path of spiritual wayfaring through the Four Ranks of <em>Tawhid</em> (<em>Af'al, Asma', Sifat, Dhat</em>), the Nine Stations of the Heart, and inner discernment of <em>Khawatir</em>.</p>
+        <ul class="book-specs">
+          <li>&bull; 112 scholarly footnotes, 112-term glossary &amp; 4 vector diagrams</li>
+          <li>&bull; Grounded in the lineage of Shaykh K.H. Toto Syarif Muhammad Zakariya</li>
+        </ul>
+        <div class="store-links">
+          <a class="store-btn" href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener">Follow on Facebook</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="intl-band" id="editions">
+  <section>
+    <div class="sec-head">
+      <span class="kicker">One Sacred Heritage &middot; Global Reach</span>
+      <h2>International Editions of Fathur-Rahman</h2>
+      <p>Bringing the classical Banda Aceh manuscript tradition to readers across English, German, Hindi, Indonesian, and Sundanese editions.</p>
+    </div>
+    <div class="intl-grid">
+      <div class="intl-card">
+        <img src="images/fathur-en.jpg" alt="English Edition" />
+        <h4>English Edition</h4>
+        <p>Amazon US, UK, Canada, Australia, Singapore &amp; UAE.</p>
+        <a class="btn btn-gold" style="padding:8px 16px;font-size:0.82rem;" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">View on Amazon</a>
+      </div>
+      <div class="intl-card">
+        <img src="images/fathur-de.jpg" alt="German Edition" />
+        <h4>Deutsche Ausgabe (German)</h4>
+        <p>Zweisprachige Arabisch&ndash;Deutsche kritische Ausgabe f&uuml;r Amazon.de.</p>
+        <a class="btn btn-outline" style="padding:8px 16px;font-size:0.82rem;" href="https://www.amazon.de" target="_blank" rel="noopener">Amazon.de</a>
+      </div>
+      <div class="intl-card">
+        <img src="images/fathur-hi.jpg" alt="Hindi Edition" />
+        <h4>Hindi Edition (हिन्दी)</h4>
+        <p>Bilingual Arabic&ndash;Hindi critical edition prepared for Amazon.in.</p>
+        <a class="btn btn-outline" style="padding:8px 16px;font-size:0.82rem;" href="https://www.amazon.in" target="_blank" rel="noopener">Amazon.in</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="free-guide">
+  <div class="guide-box">
+    <span class="kicker" style="color:var(--gold-soft);">Complimentary Study Booklet</span>
+    <h3>Free Reader's Guide: 10 Essential Aphorisms from Fathur-Rahman</h3>
+    <p>New to classical Sunni spirituality? Download our complimentary 4-page bilingual study guide introducing the core aphorisms of Imam Wali Ruslan on manifest and hidden shirk, complete with commentary notes and study questions.</p>
+    <a class="btn btn-gold" href="Sirrul_Marifat_Free_Readers_Guide_Fathur_Rahman.pdf" download>Download Free PDF Guide</a>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:1.05rem;color:var(--gold);font-weight:700;font-family:Georgia,serif;">Sirrul Ma'rifat Books</div>
+  <div>Independent Publisher &middot; Depok, West Java, Indonesia</div>
+  <div class="footer-links">
+    <a href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener">Facebook Page (@SirrulMarifatBooks)</a>
+    <a href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon Catalog</a>
+    <a href="mailto:taufik.info@gmail.com">taufik.info@gmail.com</a>
+  </div>
+  <div style="opacity:0.75;margin-top:8px;">&copy; 2026 Sirrul Ma'rifat Books &middot; Curated &amp; Edited by Taufik Rahman</div>
+</footer>
+
+</body>
+</html>
