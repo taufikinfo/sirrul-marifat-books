@@ -578,8 +578,24 @@
     footer a { color: var(--gold); }
     .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 14px 0; }
   </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4526133477652070');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4526133477652070&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
 
 <header>
   <div class="nav-wrap">
@@ -994,6 +1010,38 @@
   </div>
   <div style="opacity:0.75;margin-top:8px;">&copy; 2026 Sirrul Ma'rifat Books &middot; All Rights Reserved</div>
 </footer>
+
+<script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      if (typeof window.fbq !== 'function') return;
+      var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      var label = (link.textContent || '').trim().replace(/\s+/g, ' ');
+      if (/amazon\./i.test(href)) {
+        var container = link.closest('.book-card, .intl-card, .featured, .author-wrap, section, footer');
+        var heading = container ? container.querySelector('h1, h2, h3, h4') : null;
+        var bookTitle = heading ? heading.textContent.trim().replace(/\s+/g, ' ') : (label || 'Amazon Book');
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: bookTitle,
+          content_category: 'Amazon Book',
+          content_type: 'product'
+        });
+        window.fbq('trackCustom', 'AmazonBookClick', {
+          book_title: bookTitle,
+          destination: href,
+          label: label
+        });
+      } else if (/Free_Readers_Guide|\.pdf(\?|$)/i.test(href)) {
+        window.fbq('track', 'Lead', {
+          content_name: 'Free Readers Guide Fathur-Rahman',
+          content_category: 'Free PDF Guide'
+        });
+      }
+    }, { passive: true });
+  })();
+</script>
 
 </body>
 </html>
