@@ -164,6 +164,35 @@
       padding: 6px 14px;
       border-radius: 999px;
     }
+    .dev-banner {
+      background: #FFF8E6;
+      border: 1.5px solid var(--gold);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: #5C4408;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.55;
+    }
+    .dev-banner strong { color: var(--emerald-deep); }
+    .dev-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--emerald-deep);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
 
     /* Main Container */
     .container { max-width: 1140px; margin: 0 auto; padding: 44px 20px 64px; }
@@ -675,6 +704,14 @@
 </section>
 
 <main class="container">
+  <div class="dev-banner" role="status">
+    <span class="dev-badge">Info</span>
+    <div>
+      <strong>Fitur Keranjang Belanja (Shopping Cart) &amp; Checkout Otomatis masih dalam tahap pengembangan.</strong>
+      Anda sudah dapat menelusuri katalog, memilih format eBook/Cetak, dan menyusun daftar kitab di keranjang. Untuk sementara, konfirmasi pemesanan dapat dikirim melalui email <a href="mailto:contact@sirrulmarifat.com" style="color:var(--emerald);text-decoration:underline;font-weight:700;">contact@sirrulmarifat.com</a> atau DM <a href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;font-weight:700;">Facebook Page Sirrul Ma'rifat Books</a>.
+    </div>
+  </div>
+
   <div class="filter-bar">
     <div class="filter-group" role="tablist" aria-label="Filter Katalog">
       <button type="button" class="filter-btn active" data-filter="all">Semua Kitab</button>
@@ -754,12 +791,15 @@
     </div>
   </div>
   <div class="drawer-foot">
+    <div class="shipping-hint" style="margin-bottom:10px;">
+      <strong>Catatan:</strong> Sistem <em>Shopping Cart &amp; Checkout Otomatis</em> (QRIS/VA &amp; WhatsApp) masih dalam tahap pengembangan. Sementara ini, daftar pesanan Anda dapat dikirim via email resmi kami.
+    </div>
     <div class="total-row">
-      <span class="total-label">Subtotal Kitab</span>
+      <span class="total-label">Estimasi Subtotal Kitab</span>
       <span class="total-val" id="cartTotalVal">Rp0</span>
     </div>
-    <button type="button" class="btn-wa" id="checkoutWaBtn" disabled>Pesan &amp; Bayar via WhatsApp</button>
-    <div class="foot-subnote">Mendukung QRIS, Transfer Bank (BCA/BRI/Mandiri), &amp; konfirmasi ongkir instan.</div>
+    <button type="button" class="btn-wa" id="checkoutEmailBtn" disabled style="background:var(--emerald);">Kirim Daftar Pesanan via Email</button>
+    <div class="foot-subnote">Atau hubungi langsung <a href="mailto:contact@sirrulmarifat.com" style="color:var(--emerald);text-decoration:underline;">contact@sirrulmarifat.com</a> / DM Facebook Page.</div>
   </div>
 </aside>
 
@@ -789,7 +829,7 @@
    */
   const STORE_CONFIG = {
     storeName: "Sirrul Ma'rifat Books",
-    whatsappNumber: "6281234567890", // <-- GANTI dengan nomor WhatsApp admin Anda (contoh: 62812xxxxxxx)
+    whatsappNumber: "", // Isi nomor WA admin (628...) jika checkout WA sudah diaktifkan
     contactEmail: "contact@sirrulmarifat.com",
     products: [
       {
@@ -1066,7 +1106,7 @@
 
     document.getElementById("navCartCount").textContent = totalCount;
     document.getElementById("cartTotalVal").textContent = formatIDR(totalValue);
-    document.getElementById("checkoutWaBtn").disabled = cart.length === 0;
+    document.getElementById("checkoutEmailBtn").disabled = cart.length === 0;
     document.getElementById("checkoutFormWrap").style.display = cart.length > 0 ? "block" : "none";
     document.getElementById("shippingFieldsWrap").style.display = hasPrint ? "block" : "none";
 
@@ -1105,7 +1145,7 @@
     document.getElementById("cartDrawer").classList.remove("open");
   }
 
-  function checkoutWhatsApp() {
+  function checkoutEmail() {
     if (cart.length === 0) return;
     const name = document.getElementById("buyerName").value.trim();
     const email = document.getElementById("buyerEmail").value.trim();
@@ -1127,19 +1167,19 @@
     const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
 
     const lines = [
-      `Assalamu'alaikum Admin *${STORE_CONFIG.storeName}*,`,
+      `Assalamu'alaikum Admin ${STORE_CONFIG.storeName},`,
       `Saya ingin memesan kitab berikut:`,
       ``
     ];
     cart.forEach((item, idx) => {
-      lines.push(`${idx + 1}. *${item.title}*`);
+      lines.push(`${idx + 1}. ${item.title}`);
       lines.push(`   Format: ${item.formatLabel}`);
       lines.push(`   Jumlah: ${item.qty} x ${formatIDR(item.price)} = ${formatIDR(item.price * item.qty)}`);
     });
     lines.push(``);
-    lines.push(`*Subtotal Kitab:* ${formatIDR(totalValue)}${hasPrint ? " (+ ongkir)" : ""}`);
+    lines.push(`Estimasi Subtotal Kitab: ${formatIDR(totalValue)}${hasPrint ? " (+ ongkir)" : ""}`);
     lines.push(``);
-    lines.push(`*Data Penerima:*`);
+    lines.push(`Data Penerima:`);
     lines.push(`Nama: ${name}`);
     lines.push(`Email: ${email}`);
     if (hasPrint) {
@@ -1150,7 +1190,7 @@
       lines.push(`Catatan: ${note}`);
     }
     lines.push(``);
-    lines.push(`Mohon info pembayaran QRIS / Transfer Bank. Terima kasih.`);
+    lines.push(`Mohon info ketersediaan & cara pembayaran. Terima kasih.`);
 
     trackPixel("InitiateCheckout", {
       content_category: "Toko Indonesia",
@@ -1159,8 +1199,9 @@
       currency: "IDR"
     });
 
-    const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(waUrl, "_blank", "noopener");
+    const subject = `Pesanan Kitab — ${name} (${STORE_CONFIG.storeName})`;
+    const mailtoUrl = `mailto:${STORE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = mailtoUrl;
   }
 
   // Event Listeners
@@ -1217,7 +1258,7 @@
   document.getElementById("openCartBtn").addEventListener("click", openDrawer);
   document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
   document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-  document.getElementById("checkoutWaBtn").addEventListener("click", checkoutWhatsApp);
+  document.getElementById("checkoutEmailBtn").addEventListener("click", checkoutEmail);
 
   // Init
   loadCart();
