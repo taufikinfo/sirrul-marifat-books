@@ -696,9 +696,9 @@
     <h1>Toko Resmi Kitab Tasawuf &amp; Tauhid Nusantara</h1>
     <p>Karya ilmiah dan muthola'ah <strong>Ajengan Rahmat Alinudin</strong> (Tasikmalaya) — dilengkapi matan Arab berharakat penuh, catatan kaki dalil, glosarium, dan diagram kajian. Tersedia versi <strong>eBook PDF</strong> (kirim instan) dan <strong>Buku Cetak</strong>.</p>
     <div class="trust-pills">
-      <span class="trust-pill">eBook PDF Kirim Instan</span>
+      <span class="trust-pill">eBook PDF Watermark Otomatis</span>
+      <span class="trust-pill">Pembayaran Aman via Mayar.id (QRIS &middot; VA &middot; e-Wallet)</span>
       <span class="trust-pill">Buku Cetak JNE / J&amp;T / SiCepat</span>
-      <span class="trust-pill">QRIS &middot; Transfer Bank &middot; WhatsApp</span>
     </div>
   </div>
 </section>
@@ -707,7 +707,7 @@
   <div class="dev-banner" role="status">
     <span class="dev-badge">Info</span>
     <div>
-      <strong>Fitur Keranjang Belanja (Shopping Cart) &amp; Checkout Otomatis masih dalam tahap pengembangan.</strong>
+      <strong>Checkout otomatis via Mayar.id (QRIS, Virtual Account &amp; eBook PDF ber-Watermark) sedang dalam tahap finalisasi.</strong>
       Anda sudah dapat menelusuri katalog, memilih format eBook/Cetak, dan menyusun daftar kitab di keranjang. Untuk sementara, konfirmasi pemesanan dapat dikirim melalui email <a href="mailto:contact@sirrulmarifat.com" style="color:var(--emerald);text-decoration:underline;font-weight:700;">contact@sirrulmarifat.com</a> atau DM <a href="https://www.facebook.com/SirrulMarifatBooks/" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;font-weight:700;">Facebook Page Sirrul Ma'rifat Books</a>.
     </div>
   </div>
@@ -725,22 +725,22 @@
   <div class="books-grid" id="catalogGrid"></div>
 
   <section class="info-band" id="cara-pesan">
-    <h2>Cara Pemesanan &amp; Pengiriman</h2>
+    <h2>Cara Pemesanan, Pembayaran &amp; Perlindungan eBook</h2>
     <div class="steps-grid">
       <div class="step-item">
         <span class="step-num">Langkah 1</span>
         <h3>Pilih Kitab &amp; Format</h3>
-        <p>Pilih edisi <strong>eBook (PDF)</strong> untuk baca instan di HP/tablet, atau <strong>Buku Cetak</strong> untuk dikirim ke alamat rumah Anda.</p>
+        <p>Pilih edisi <strong>eBook (PDF)</strong> untuk baca instan di HP/tablet, atau <strong>Buku Cetak (Paperback)</strong> untuk dikirim ke alamat rumah Anda.</p>
       </div>
       <div class="step-item">
         <span class="step-num">Langkah 2</span>
-        <h3>Checkout Keranjang</h3>
-        <p>Klik <strong>Bayar Cepat (QRIS/VA)</strong> untuk pembayaran otomatis Mayar.id, atau <strong>Pesan via WhatsApp</strong> untuk gabung beberapa kitab sekaligus.</p>
+        <h3>Bayar Aman via Mayar.id</h3>
+        <p>Mendukung <strong>QRIS, Virtual Account (BCA/BRI/Mandiri/BNI), GoPay, OVO, &amp; DANA</strong> secara otomatis tanpa perlu konfirmasi manual.</p>
       </div>
       <div class="step-item">
         <span class="step-num">Langkah 3</span>
-        <h3>Pengiriman Cepat</h3>
-        <p><strong>eBook PDF</strong> dikirim langsung ke email/WhatsApp begitu lunas. <strong>Buku Cetak</strong> dikirim via JNE, J&amp;T, atau SiCepat dengan nomor resi.</p>
+        <h3>Kirim Instan + PDF Watermark</h3>
+        <p><strong>eBook PDF</strong> dikirim otomatis ke email Anda dengan <em>watermark</em> nama &amp; email pembeli untuk menjaga hak cipta dan keberkahan ilmu. <strong>Buku Cetak</strong> dikirim via JNE/J&amp;T/SiCepat.</p>
       </div>
     </div>
   </section>
@@ -768,7 +768,7 @@
       </div>
       <div id="shippingFieldsWrap" style="display:none;">
         <div class="shipping-hint">
-          Pesanan Anda mencakup <strong>Buku Cetak</strong>. Ongkir (JNE / J&amp;T / SiCepat) akan dikonfirmasi admin di WhatsApp sebelum transfer.
+          Pesanan Anda mencakup <strong>Buku Cetak</strong>. Estimasi ongkir (JNE / J&amp;T / SiCepat) akan dikonfirmasi melalui email sebelum pembayaran.
         </div>
         <div class="field">
           <label for="buyerAddress">Alamat Lengkap Pengiriman *</label>
@@ -792,7 +792,7 @@
   </div>
   <div class="drawer-foot">
     <div class="shipping-hint" style="margin-bottom:10px;">
-      <strong>Catatan:</strong> Sistem <em>Shopping Cart &amp; Checkout Otomatis</em> (QRIS/VA &amp; WhatsApp) masih dalam tahap pengembangan. Sementara ini, daftar pesanan Anda dapat dikirim via email resmi kami.
+      <strong>Catatan:</strong> Checkout otomatis <strong>Mayar.id (QRIS / Virtual Account &amp; PDF Watermark)</strong> sedang dalam tahap aktivasi. Sementara ini, daftar pesanan dapat dikirim via email resmi kami.
     </div>
     <div class="total-row">
       <span class="total-label">Estimasi Subtotal Kitab</span>
@@ -820,16 +820,16 @@
 <script>
   /**
    * =========================================================================
-   * KONFIGURASI TOKO INDONESIA — CUKUP EDIT BAGIAN INI SAJA
+   * KONFIGURASI TOKO INDONESIA (MAYAR.ID + PDF WATERMARK)
    * =========================================================================
-   * 1. Ganti `whatsappNumber` dengan nomor WA admin Anda (format 628..., tanpa + atau 0).
-   * 2. Sesuaikan `ebookPrice` dan `printPrice` (dalam Rupiah).
-   * 3. Jika sudah membuat produk di Mayar.id, tempel link checkout ke `mayarEbookUrl` / `mayarPrintUrl`
-   *    — tombol "Bayar Cepat (QRIS / VA)" akan otomatis muncul di kartu kitab!
+   * 1. Sesuaikan `ebookPrice` dan `printPrice` (dalam Rupiah).
+   * 2. Setelah membuat produk digital/fisik di Mayar.id (aktifkan fitur PDF Watermark
+   *    untuk eBook), tempel link checkout ke `mayarEbookUrl` / `mayarPrintUrl`.
+   * 3. Begitu link Mayar.id terisi, tombol "Beli Sekarang via Mayar.id (QRIS / VA)"
+   *    otomatis aktif sebagai tombol utama di setiap kartu kitab!
    */
   const STORE_CONFIG = {
     storeName: "Sirrul Ma'rifat Books",
-    whatsappNumber: "", // Isi nomor WA admin (628...) jika checkout WA sudah diaktifkan
     contactEmail: "contact@sirrulmarifat.com",
     products: [
       {
@@ -1010,9 +1010,14 @@
     grid.innerHTML = items.map(p => {
       const fmt = getSelectedFormat(p.id);
       const activeMayarUrl = fmt === "ebook" ? p.mayarEbookUrl : p.mayarPrintUrl;
-      const mayarHtml = activeMayarUrl
-        ? `<a class="btn-mayar" href="${activeMayarUrl}" target="_blank" rel="noopener" data-mayar-id="${p.id}" data-mayar-fmt="${fmt}">Bayar Cepat via Mayar.id (QRIS / VA)</a>`
-        : "";
+      const actionsHtml = activeMayarUrl
+        ? `
+          <a class="btn-primary" style="text-align:center;display:block;" href="${activeMayarUrl}" target="_blank" rel="noopener" data-mayar-id="${p.id}" data-mayar-fmt="${fmt}">Beli Sekarang via Mayar.id (QRIS / VA)</a>
+          <button type="button" class="btn-mayar" data-add-id="${p.id}">+ Simpan ke Keranjang</button>
+        `
+        : `
+          <button type="button" class="btn-primary" data-add-id="${p.id}">+ Tambah ke Keranjang</button>
+        `;
 
       return `
         <article class="book-card ${p.featured ? "featured-bundle" : ""}">
@@ -1030,7 +1035,7 @@
 
             <div class="format-picker">
               <button type="button" class="format-opt ${fmt === "ebook" ? "active" : ""}" data-pick-fmt="ebook" data-id="${p.id}">
-                <span class="fmt-name">eBook (PDF)</span>
+                <span class="fmt-name">eBook (PDF Watermark)</span>
                 <span class="fmt-price">${formatIDR(p.ebookPrice)}</span>
               </button>
               <button type="button" class="format-opt ${fmt === "print" ? "active" : ""}" data-pick-fmt="print" data-id="${p.id}">
@@ -1040,8 +1045,7 @@
             </div>
 
             <div class="card-actions">
-              <button type="button" class="btn-primary" data-add-id="${p.id}">+ Tambah ke Keranjang</button>
-              ${mayarHtml}
+              ${actionsHtml}
             </div>
           </div>
         </article>
