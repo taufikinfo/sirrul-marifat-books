@@ -314,9 +314,74 @@
     }
     .hero-actions {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
+    }
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-soft);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-promo-box {
+      background: rgba(9, 38, 30, 0.62);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 26px auto 0;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+    .hero-promo-box img {
+      width: 92px;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .hero-promo-copy h2 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .hero-promo-copy p {
+      font-size: 0.88rem;
+      color: #DCE6E0;
+      margin: 0 0 12px;
+      max-width: none;
+    }
+    .region-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .region-btns .btn {
+      padding: 9px 14px;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 640px) {
+      .hero-promo-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 16px;
+      }
+      .region-btns { justify-content: center; }
     }
     .btn {
       display: inline-block;
@@ -622,12 +687,22 @@
 <main>
 <section class="hero" style="max-width:100%;">
   <div class="hero-inner">
-    <span class="kicker">Independent Publisher &middot; Depok, Indonesia</span>
+    <div class="promo-pill">Limited Free Kindle Edition &middot; Jan 2&ndash;6, 2027 (PST)</div>
     <h1>Classical Sunni Spirituality &amp; Nusantara Manuscript Heritage</h1>
     <p>Rigorous Bilingual Arabic&ndash;English critical editions preserving timeless works of orthodox Ash'ari theology (<em>'Aqidah</em>) and inward <em>Tawhid</em> (<em>Tasawwuf</em>)&mdash;fully vocalized, annotated, and illustrated with conceptual diagrams.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Explore Fathur-Rahman on Amazon</a>
-      <a class="btn btn-outline" href="https://amazon.com/author/rahmatali" target="_blank" rel="noopener">Rahmat Ali Author Store</a>
+    <div class="hero-promo-box">
+      <img src="images/fathur-en.jpg" alt="Fathur-Rahman Bilingual Arabic-English Critical Edition" />
+      <div class="hero-promo-copy">
+        <h2>Fathur-Rahman: Free Kindle Promo (Jan 2&ndash;6, 2027)</h2>
+        <p>Select your local Amazon store below to claim the Bilingual Arabic&ndash;English Critical Edition of Imam Wali Ruslan &amp; Shaykh Zakariyya al-Ansari&rsquo;s masterpiece:</p>
+        <div class="region-btns">
+          <a class="btn btn-gold" href="https://www.amazon.co.uk/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="btn btn-gold" href="https://www.amazon.sg/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon SG</a>
+          <a class="btn btn-gold" href="https://www.amazon.ae/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon AE</a>
+          <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon US / Global</a>
+          <a class="btn btn-outline" href="https://www.amazon.com/dp/B0HXYHVGB4" target="_blank" rel="noopener">Paperback (6&times;9)</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -680,10 +755,11 @@
           <li>&bull; 38 aphorisms, 12 chapters, 44 footnotes, 56-term glossary &amp; 6 diagrams</li>
         </ul>
         <div class="store-links">
-          <a class="store-btn" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Kindle eBook</a>
-          <a class="store-btn secondary" href="https://www.amazon.com/dp/B0HXYHVGB4" target="_blank" rel="noopener">Paperback (6&times;9)</a>
+          <a class="store-btn" href="https://www.amazon.com/dp/B0HXW47FZG" target="_blank" rel="noopener">Kindle US</a>
           <a class="store-btn secondary" href="https://www.amazon.co.uk/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon UK</a>
+          <a class="store-btn secondary" href="https://www.amazon.sg/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon SG</a>
           <a class="store-btn secondary" href="https://www.amazon.ae/dp/B0HXW47FZG" target="_blank" rel="noopener">Amazon AE</a>
+          <a class="store-btn secondary" href="https://www.amazon.com/dp/B0HXYHVGB4" target="_blank" rel="noopener">Paperback (6&times;9)</a>
         </div>
       </div>
     </article>
