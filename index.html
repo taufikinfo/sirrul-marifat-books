@@ -405,6 +405,41 @@
     .sec-head h2 { font-size: clamp(1.65rem, 3.4vw, 2.35rem); color: var(--emerald); margin-bottom: 10px; }
     .sec-head p { color: var(--muted); font-size: 1rem; }
 
+    /* Look Inside Gallery */
+    .look-inside-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .preview-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(14, 58, 47, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(14, 58, 47, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--gold);
+    }
+    .preview-cap {
+      padding: 16px 18px;
+    }
+    .preview-cap h3 {
+      font-size: 1.05rem;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .preview-cap p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     /* 3-Stage Path */
     .path-grid {
       display: grid;
@@ -672,6 +707,7 @@
       </div>
     </a>
     <nav aria-label="Main Navigation">
+      <a href="#look-inside">Look Inside</a>
       <a href="#reading-path">Reading Path</a>
       <a href="#catalog">Amazon Catalog</a>
       <a href="#ajengan-works">Ajengan's Works</a>
@@ -704,6 +740,37 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="look-inside" style="padding-bottom:28px;">
+  <div class="sec-head">
+    <span class="kicker">Look Inside &middot; Editorial Craftsmanship</span>
+    <h2>See Inside the Bilingual Critical Edition</h2>
+    <p>Every volume is typeset for clarity and scholarly depth&mdash;pairing fully vocalized classical Arabic script with crisp English commentary, footnotes, and original conceptual diagrams.</p>
+  </div>
+  <div class="look-inside-grid">
+    <figure class="preview-card">
+      <img src="images/sneak-peek-interior.jpg" alt="Inside Fathur-Rahman bilingual vocalized Arabic and English layout" loading="lazy" />
+      <figcaption class="preview-cap">
+        <h3>Fully Vocalized Bilingual Interior</h3>
+        <p>5,098 vocalized Arabic words from the Banda Aceh manuscript paired line-by-line with clear English translation and verified footnotes.</p>
+      </figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="images/sneak-peek-diagram.jpg" alt="Conceptual diagram inside Fathur-Rahman explaining Tawhid and Shari'ah" loading="lazy" />
+      <figcaption class="preview-cap">
+        <h3>Visual Conceptual Diagrams</h3>
+        <p>Six bespoke study diagrams mapping manifest vs. hidden shirk (<em>Shirk Khafi</em>), the stations of the heart, and Sacred Law.</p>
+      </figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="images/quote-shirk-khafi.jpg" alt="Classical aphorism on Shirk Khafi from Imam Wali Ruslan" loading="lazy" />
+      <figcaption class="preview-cap">
+        <h3>Timeless Aphorisms of Pure Tawhid</h3>
+        <p>Thirty-eight aphorisms of Imam Wali Ruslan al-Dimashqi illuminated by Shaykh al-Islam Zakariyya al-Ansari&rsquo;s classical commentary.</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
